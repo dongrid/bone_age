@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "骨年齢評価 (TW2)",
-  description: "小児骨年齢評価アプリケーション",
+  description: "小児骨年齢評価ツール",
 };
 
 export default function RootLayout({
