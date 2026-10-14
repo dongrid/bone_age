@@ -445,7 +445,7 @@ export const GIRL_SCORES: BoneScoreTable = {
 // ─── Age lookup tables ─────────────────────────────────────────────────────────
 // startAge: age in years for first threshold
 // thresholds: score values; each array index step = 0.1 years; 0 = end (ADULT)
-// Usage: if score < thresholds[0] → "<= startAge"; iterate until threshold >= score
+// Usage: if score < thresholds[0] → "< startAge"; otherwise the last entry where threshold <= score
 
 export const BOY_AGE_TABLES = {
   RUS: {
@@ -662,15 +662,16 @@ export interface AgeResult {
   twentyBoneAge: string;
 }
 
+// 表の点数の間は切り捨て（その点数に達した段の年齢）。1000点は書籍の表記どおり男子16.1・女子14.7（＝adult）
 function scoreToAge(table: AgeTable, score: number): string {
   const { startAge, thresholds } = table;
-  let age = startAge;
-  if (thresholds[0] > score) return `≦${age.toFixed(1)}`;
+  if (score < thresholds[0]) return `<${startAge.toFixed(1)}`;
+  let last = 0;
   for (let i = 0; thresholds[i] !== 0; i++) {
-    if (thresholds[i] >= score) return (Math.round(age * 10) / 10).toFixed(1);
-    age += 0.1;
+    if (thresholds[i] > score) break;
+    last = i;
   }
-  return "ADULT";
+  return (Math.round((startAge + last * 0.1) * 10) / 10).toFixed(1);
 }
 
 export function calcScores(sex: Sex, selections: StageSelections): ScoreResult {
