@@ -14,6 +14,7 @@ import ResultsPanel from "./components/ResultsPanel";
 import SexSelector from "./components/SexSelector";
 import ThemeToggle from "./components/ThemeToggle";
 
+
 const RUS_BONES = BONE_DEFINITIONS.filter((b) =>
   (RUS_BONE_KEYS as readonly string[]).includes(b.key)
 );
@@ -79,21 +80,23 @@ export default function Page() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+    <div className="min-h-screen">
       {/* Header — fixed */}
-      <header className="fixed top-0 left-0 right-0 z-10 bg-white/90 dark:bg-gray-900/90 backdrop-blur border-b border-gray-200 dark:border-gray-800">
+      <header className="fixed top-0 left-0 right-0 z-10 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-screen-xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             <div className="flex items-center gap-2">
-              <h1 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white whitespace-nowrap">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/icon.svg" alt="" width={20} height={20} className="shrink-0" />
+              <h1 className="text-base font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">
                 小児骨年齢
-                <span className="ml-1 text-sm font-normal text-gray-400 dark:text-gray-500 hidden sm:inline">
+                <span className="ml-1 text-sm font-normal text-slate-400 dark:text-slate-500 hidden sm:inline">
                   TW2-RUS 法
                 </span>
               </h1>
               <a
                 href="/v1"
-                className="px-1.5 py-0.5 rounded text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:bg-violet-100 dark:hover:bg-violet-900/40 hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
+                className="px-1.5 py-0.5 rounded text-xs font-medium text-slate-400 dark:text-slate-500 hover:text-accent transition-colors"
               >
                 v2 → v1
               </a>
@@ -107,14 +110,14 @@ export default function Page() {
                   <div className="flex items-center gap-1">
                     <button
                       onClick={() => { setSelections({}); setConfirmReset(false); }}
-                      className="px-1.5 py-1.5 rounded-lg text-sm text-red-500 hover:bg-red-50 dark:hover:bg-red-950 transition-colors"
+                      className="px-1.5 py-1.5 rounded-md text-sm font-semibold text-accent hover:bg-accent-soft transition-colors"
                     >
                       <span className="sm:hidden">✓</span>
                       <span className="hidden sm:inline">リセット</span>
                     </button>
                     <button
                       onClick={() => setConfirmReset(false)}
-                      className="px-1.5 py-1.5 rounded-lg text-sm text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                      className="px-1.5 py-1.5 rounded-md text-sm text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                     >
                       <span className="sm:hidden">✕</span>
                       <span className="hidden sm:inline">戻る</span>
@@ -123,7 +126,7 @@ export default function Page() {
                 ) : (
                   <button
                     onClick={() => setConfirmReset(true)}
-                    className="px-2 sm:px-3 py-1.5 rounded-lg text-sm text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+                    className="px-2 sm:px-3 py-1.5 rounded-md text-sm text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200 transition-colors"
                   >
                     <span className="sm:hidden">↺</span>
                     <span className="hidden sm:inline">リセット</span>
@@ -154,13 +157,13 @@ export default function Page() {
       </div>
 
       {/* Bottom bar — fixed */}
-      <div className="fixed bottom-0 left-0 right-0 z-10 border-t border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-gray-900/95 backdrop-blur">
+      <div className="fixed bottom-0 left-0 right-0 z-10 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
         <ResultsPanel scores={scores} ages={ages} selections={selections} activeBoneIndices={activeBoneIndices} sex={sex} />
-        <div className="max-w-screen-xl mx-auto px-4 pb-1.5 text-[10px] text-gray-400 dark:text-gray-600">
+        <div className="max-w-screen-xl mx-auto px-4 pb-1.5 text-[10px] text-slate-400 dark:text-slate-500">
           骨年齢換算表：日本人小児骨年齢アトラス（日本小児内分泌学会／日本成長学会［骨年齢委員会］）
           <br className="sm:hidden" />
           <span className="whitespace-nowrap sm:before:content-['／_'] ">骨の画像：</span>
-          <a href="https://www.medicalmac.com/bone.htm" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-600 dark:hover:text-gray-400 mx-1">medical macintosh (Y. Yamamoto M.D.)</a>
+          <a href="https://www.medicalmac.com/bone.htm" target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-600 dark:hover:text-slate-300 mx-1">medical macintosh (Y. Yamamoto M.D.)</a>
         </div>
       </div>
     </div>

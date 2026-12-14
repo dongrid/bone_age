@@ -28,18 +28,15 @@ function StageButton({ bone, stage, idx, active, onSelect, accent }: StageBtnPro
   const imgSrc = stageImagePath(bone, stage);
   const criteria = bone.criteria[stage];
 
-  const activeBtn = accent === "violet"
-    ? "border-violet-500 bg-violet-100 dark:border-violet-400 dark:bg-violet-900"
-    : "border-blue-500 bg-blue-100 dark:border-blue-400 dark:bg-blue-900";
-  const activeLabel = accent === "violet"
-    ? "text-violet-700 dark:text-violet-300"
-    : "text-blue-700 dark:text-blue-300";
+  void accent;
+  const activeBtn = "border-accent bg-accent-soft";
+  const activeLabel = "text-accent";
 
   return (
     <button
       onClick={() => onSelect(idx)}
-      className={`flex flex-col items-center rounded-lg border-2 transition-colors shrink-0 px-0.5 py-1 ${
-        active ? activeBtn : "border-transparent hover:bg-gray-100 dark:hover:bg-gray-800"
+      className={`flex flex-col items-center rounded-md border-2 transition-colors shrink-0 px-0.5 py-1 ${
+        active ? activeBtn : "border-transparent hover:bg-slate-100 dark:hover:bg-slate-800"
       }`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -58,14 +55,14 @@ function StageButton({ bone, stage, idx, active, onSelect, accent }: StageBtnPro
 
       <span
         className={`mt-1 text-sm font-bold ${
-          active ? activeLabel : "text-gray-500 dark:text-gray-400"
+          active ? activeLabel : "text-slate-500 dark:text-slate-400"
         }`}
       >
         {stage}
       </span>
 
       <span
-        className="mt-0.5 text-xs leading-tight text-gray-500 dark:text-gray-400 text-center"
+        className="mt-0.5 text-xs leading-tight text-slate-500 dark:text-slate-400 text-center"
         style={{ width: textWidth, whiteSpace: "pre-line" }}
       >
         {criteria ? criteria.replace(/ \/ /g, "\n") : "\u00A0"}
@@ -76,21 +73,19 @@ function StageButton({ bone, stage, idx, active, onSelect, accent }: StageBtnPro
 
 export default function BoneCard({ bone, selectedStage, onSelect, scrollRef, onScroll, accent = "blue" }: Props) {
   const isSelected = selectedStage !== undefined;
-  const borderActive = accent === "violet"
-    ? "border-violet-500 dark:border-violet-400"
-    : "border-blue-500 dark:border-blue-400";
+  const borderActive = "border-accent";
 
   return (
     <div
-      className={`rounded-xl border-2 p-3 transition-colors ${
-        isSelected ? borderActive : "border-gray-200 dark:border-gray-700"
+      className={`rounded-lg border bg-white dark:bg-slate-900 p-3 transition-colors ${
+        isSelected ? borderActive : "border-slate-200 dark:border-slate-800"
       }`}
     >
       <div className="mb-2 flex items-baseline gap-2">
-        <span className="text-base font-semibold text-gray-700 dark:text-gray-200">
+        <span className="card-title">
           {bone.nameJa}
         </span>
-        <span className="text-sm font-normal text-gray-400 dark:text-gray-500">
+        <span className="text-xs text-slate-400 dark:text-slate-500">
           {bone.nameEn}
         </span>
       </div>

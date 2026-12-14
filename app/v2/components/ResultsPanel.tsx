@@ -30,9 +30,9 @@ export default function ResultsPanel({ scores, ages, selections, activeBoneIndic
               <div className={`w-full h-1.5 rounded-sm transition-transform duration-150 ${
                 activeBoneIndices.has(i) ? "scale-y-[2]" : ""
               } ${
-                stageIdx !== undefined ? "bg-blue-500 dark:bg-blue-400" : "bg-blue-200 dark:bg-blue-900"
+                stageIdx !== undefined ? "bg-accent-fill" : "bg-slate-200 dark:bg-slate-700"
               }`} />
-              <span className={`text-[16px] leading-none mt-2 font-bold tabular-nums ${stageName ? "text-blue-500 dark:text-blue-400" : "text-transparent"}`}>
+              <span className={`text-[16px] leading-none mt-2 font-bold tabular-nums ${stageName ? "text-accent" : "text-transparent"}`}>
                 {stageName ?? "."}
               </span>
             </div>
@@ -43,23 +43,23 @@ export default function ResultsPanel({ scores, ages, selections, activeBoneIndic
       {/* Score + age */}
       <div className="max-w-screen-xl mx-auto px-4 py-2 flex items-center justify-between gap-4">
         <div className="flex flex-col items-start">
-          <span className="text-xs font-medium text-blue-400 dark:text-blue-500">RUS スコア</span>
-          <span className="text-2xl sm:text-3xl font-bold tabular-nums text-gray-700 dark:text-gray-300">
+          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">RUS スコア</span>
+          <span className="text-2xl sm:text-3xl font-semibold tracking-tight tabular-nums text-slate-900 dark:text-white">
             {hasAny ? `${scores.rusScore}` : "—"}
-            {hasAny && <span className="text-sm font-normal text-gray-400 dark:text-gray-500 ml-0.5">pt</span>}
+            {hasAny && <span className="text-sm font-normal text-slate-500 dark:text-slate-400 ml-0.5">pt</span>}
           </span>
         </div>
 
         <div className="flex items-center gap-4 sm:gap-8">
           <div className="flex flex-col items-center">
-            <span className="text-xs font-medium text-gray-400 dark:text-gray-500">0.1年おき</span>
-            <span className={`text-2xl sm:text-4xl font-bold tabular-nums ${allDone ? "text-blue-600 dark:text-blue-400" : "text-gray-300 dark:text-gray-700"}`}>
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">0.1年おき</span>
+            <span className={`text-2xl sm:text-4xl font-semibold tracking-tight tabular-nums ${allDone ? "text-slate-900 dark:text-white" : "text-slate-300 dark:text-slate-700"}`}>
               {allDone ? `${ages.rusAge}歳` : "——"}
             </span>
           </div>
           <div className="flex flex-col items-center">
-            <span className="text-xs font-medium text-gray-400 dark:text-gray-500">1ヶ月おき</span>
-            <span className={`text-2xl sm:text-4xl font-bold tabular-nums ${allDone ? "text-blue-600 dark:text-blue-400" : "text-gray-300 dark:text-gray-700"}`}>
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">1か月おき</span>
+            <span className={`text-2xl sm:text-4xl font-semibold tracking-tight tabular-nums ${allDone ? "text-slate-900 dark:text-white" : "text-slate-300 dark:text-slate-700"}`}>
               {monthlyAge ?? "——"}
             </span>
           </div>
