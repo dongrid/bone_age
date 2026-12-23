@@ -40,7 +40,7 @@ export default function Page() {
           else visible.delete(i);
           setActiveBoneIndices(new Set(visible));
         },
-        { rootMargin: "-57px 0px -140px 0px", threshold: 0 }
+        { threshold: 0 }
       );
       obs.observe(ref);
       observers.push(obs);
@@ -80,14 +80,14 @@ export default function Page() {
   }
 
   return (
-    <div className="min-h-screen">
-      {/* Header — fixed */}
-      <header className="fixed top-0 left-0 right-0 z-10 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
-        <div className="max-w-screen-xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+    <div className="flex h-dvh flex-col overflow-hidden">
+      {/* 画面全体はスクロールさせず、中央だけをスクロールする（iPhone のアプリ内ブラウザで position: fixed がずれるため） */}
+      <header className="shrink-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+        <div className="max-w-screen-xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-1 sm:gap-4">
+          <div className="flex items-center gap-1 sm:gap-4 shrink-0">
             <div className="flex items-center gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/icon.svg" alt="" width={20} height={20} className="shrink-0" />
+              <img src="/icon.svg" alt="" width={20} height={20} className="hidden sm:block shrink-0" />
               <h1 className="text-base font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">
                 小児骨年齢
                 <span className="ml-1 text-sm font-normal text-slate-400 dark:text-slate-500 hidden sm:inline">
@@ -96,14 +96,14 @@ export default function Page() {
               </h1>
               <a
                 href="/v1"
-                className="px-1.5 py-0.5 rounded text-xs font-medium text-slate-400 dark:text-slate-500 hover:text-accent transition-colors"
+                className="sm:px-1.5 py-0.5 rounded text-xs font-medium text-slate-400 dark:text-slate-500 hover:text-accent transition-colors"
               >
                 v2 → v1
               </a>
             </div>
             <SexSelector value={sex} onChange={setSex} />
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center sm:gap-2 shrink-0">
             <div className="w-14 sm:w-28 flex justify-end">
               {Object.keys(selections).length > 0 && (
                 confirmReset ? (
@@ -140,7 +140,8 @@ export default function Page() {
       </header>
 
       {/* Scrollable content */}
-      <div className="pt-[57px] pb-[140px] max-w-screen-xl mx-auto px-4 py-6">
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        <div className="max-w-screen-xl mx-auto px-4 pb-6">
         <div className="space-y-3 pt-6">
           {RUS_BONES.map((bone, i) => (
             <div key={bone.key} ref={(el) => { cardRefs.current[i] = el; }}>
@@ -155,9 +156,10 @@ export default function Page() {
           ))}
         </div>
       </div>
+      </div>
 
-      {/* Bottom bar — fixed */}
-      <div className="fixed bottom-0 left-0 right-0 z-10 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+      {/* Bottom bar */}
+      <div className="shrink-0 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
         <ResultsPanel scores={scores} ages={ages} selections={selections} activeBoneIndices={activeBoneIndices} sex={sex} />
         <div className="max-w-screen-xl mx-auto px-4 pb-1.5 text-[10px] text-slate-400 dark:text-slate-500">
           骨年齢換算表：日本人小児骨年齢アトラス（日本小児内分泌学会／日本成長学会［骨年齢委員会］）

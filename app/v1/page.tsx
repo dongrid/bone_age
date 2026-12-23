@@ -43,7 +43,7 @@ export default function Page() {
           else visible.delete(i);
           setActiveBoneIndices(new Set(visible));
         },
-        { rootMargin: "-57px 0px -140px 0px", threshold: 0 }
+        { threshold: 0 }
       );
       obs.observe(ref);
       observers.push(obs);
@@ -83,11 +83,11 @@ export default function Page() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
-      {/* Header — fixed */}
-      <header className="fixed top-0 left-0 right-0 z-10 bg-white/90 dark:bg-gray-900/90 backdrop-blur border-b border-gray-200 dark:border-gray-800">
-        <div className="max-w-screen-xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+    <div className="flex h-dvh flex-col overflow-hidden bg-gray-50 dark:bg-gray-950">
+      {/* 画面全体はスクロールさせず、中央だけをスクロールする（iPhone のアプリ内ブラウザで position: fixed がずれるため） */}
+      <header className="shrink-0 bg-white/90 dark:bg-gray-900/90 backdrop-blur border-b border-gray-200 dark:border-gray-800">
+        <div className="max-w-screen-xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-1 sm:gap-4">
+          <div className="flex items-center gap-1 sm:gap-4 shrink-0">
             <div className="flex items-center gap-2">
               <h1 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white whitespace-nowrap">
                 小児骨年齢
@@ -97,14 +97,14 @@ export default function Page() {
               </h1>
               <a
                 href="/v2"
-                className="px-1.5 py-0.5 rounded text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:bg-blue-100 dark:hover:bg-blue-900/40 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                className="px-1 sm:px-1.5 py-0.5 rounded text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:bg-blue-100 dark:hover:bg-blue-900/40 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
               >
                 v1 → v2
               </a>
             </div>
             <SexSelector value={sex} onChange={setSex} />
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center sm:gap-2 shrink-0">
             <div className="w-14 sm:w-28 flex justify-end">
               {Object.keys(selections).length > 0 && (
                 confirmReset ? (
@@ -140,8 +140,9 @@ export default function Page() {
         </div>
       </header>
 
-      {/* Scrollable content — padded for header and bottom bar */}
-      <div className="pt-[57px] pb-[140px] max-w-screen-xl mx-auto px-4 py-6">
+      {/* Scrollable content */}
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        <div className="max-w-screen-xl mx-auto px-4 pb-6">
         <div className="space-y-8 pt-6">
           {/* RUS bones */}
           <section>
@@ -185,9 +186,10 @@ export default function Page() {
           </section>
         </div>
       </div>
+      </div>
 
-      {/* Bottom bar — fixed */}
-      <div className="fixed bottom-0 left-0 right-0 z-10 border-t border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-gray-900/95 backdrop-blur">
+      {/* Bottom bar */}
+      <div className="shrink-0 border-t border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-gray-900/95 backdrop-blur">
         <ResultsPanel scores={scores} ages={ages} selections={selections} activeBoneIndices={activeBoneIndices} />
         <div className="max-w-screen-xl mx-auto px-4 pb-1.5 text-[10px] text-gray-400 dark:text-gray-600">
           計算方法の引用元：
